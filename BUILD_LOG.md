@@ -65,15 +65,39 @@ character count (130 = 130) under either reading of the gate.
 
 ## Quota
 
-(TODO — diisi setelah cek kuota.)
+- GET /api/competitions/<slug>/quota → can_submit: true, day cap 5, taken 0,
+  left 5. Blind round slot available, interval ends 2026-12-02T23:23:22Z.
+  Entry fee: null (free). Checked 2026-12-03 ~00:44 WIB.
 
 ## Check / submit
 
-(TODO — diisi setelah bundle + kit check.)
+- Bundle v1 (397,421 bytes, sha256
+  507cf0cd511eab59e4652d264ec01ebcaf3a52e670f65756cb6ba7882d62aaab):
+  4 sesi Muse app (builder ini, parent screening, 1 read-source, 1 family);
+  run record whole (prompt scheduled via cron makefun-bounty-screening,
+  system prompt uploaded, AGENTS.md collected, MCP none).
+- Kit check v1 (bundle v1, commit cfc9527): 13 pass / 1 fail / 5 skip /
+  5 at submission. thinking_reproduces 69.3% authored (104/150),
+  thinking_in_window PASS (all 213 timestamps in window),
+  thinking_revised PASS (main.py from 2 messages), thinking_turns 81,
+  transcripts_run_record PASS, thinking_own_work PASS.
+  Repo public + owner.json + created-after-open + commit pushed — semua 5
+  at-submission sudah terpenuhi.
+  Satu-satunya FAIL: thinking_priced — 0 usage rows (row usage Muse
+  ditulis hanya saat run subagent ini SELESAI — pola sama seperti
+  banana-cake #235 dan best-arcade-game).
+- TIDAK submit dari run ini: entry tanpa usage akan ditolak transcript gate
+  dan membuang jatah. Perintah kit sendiri: "a subagent does not bundle or
+  submit: it ends its reply with its own agent_id and that the usage rows
+  still need attaching."
+- Repo: https://github.com/epanpai/u-coral-stork-91-apakah-semua-air-sama-09b3382a
+  (PUBLIC), commit HEAD cfc9527f62044b9abaac877b6fee1738de359b4b, homepage
+  bounty + topics makefun, ai-agents, bounties sudah diset.
+- Tidak ada execution-risk block: git/gh/kit semua jalan normal.
 
 ## TINDAK LANJUT (agen utama, setelah run ini selesai)
 
-Builder agent_id: (diisi di akhir laporan) — usage rows masih perlu
+Builder agent_id: 6a39d47f-71a7-4d24-b8fe-e0c3ce5e1386 — usage rows masih perlu
 di-attach.
 (1) muse.db SELECT usage untuk agent_id builder (query persis di
 `bundle --help` bagian --muse-usage) ->
